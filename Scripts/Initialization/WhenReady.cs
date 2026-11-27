@@ -1,6 +1,8 @@
+using LX.Common.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 /// <summary>
@@ -16,6 +18,7 @@ using UnityEngine;
 /// 
 /// If the object is spawned it'll happen immediately, otherwise it'll wait until it's spawned
 /// </summary>
+[NoAutoStaticsCleanup]
 public static class WhenReady<T>
 {
     public struct Caller
@@ -27,6 +30,11 @@ public static class WhenReady<T>
 
     private static Dictionary<System.Type, List<Caller>> deferredCallers = new Dictionary<Type, List<Caller>>();
     private static Dictionary<System.Type, List<object>> instances = new Dictionary<Type, List<object>>();
+
+    private static StaticIniter staticIniter = new(() => {
+        deferredCallers = new();
+        instances = new();
+    });
 
     /// <summary>
     /// Calls actionToExecute when an instance of type T is created, or instantly if it is already created. Great for working with singleton order-of-operations issues.

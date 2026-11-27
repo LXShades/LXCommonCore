@@ -6,7 +6,9 @@ using Unity.Multiplayer.PlayMode;
 using System.Collections.Generic;
 using LX.Common.Core;
 using System;
+using Unity.Scripting.LifecycleManagement;
 
+[NoAutoStaticsCleanup]
 public static class CommandLine
 {
     private static string[] commands

@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 /// <summary>
@@ -36,6 +37,7 @@ public struct TimeMark
     public float TimeUntil => Mathf.Max((float)(ReferenceTime - Time.timeAsDouble), 0);
 }
 
+[NoAutoStaticsCleanup]
 public static class TimeUtils
 {
     [StructLayout(LayoutKind.Explicit)]
@@ -138,7 +140,7 @@ public static class TimeUtils
     /// <summary>
     /// Simple quick seconds to 00:00 format time string
     /// </summary>
-    private static char[] timerStringChars = new char[5];
+    private readonly static char[] timerStringChars = new char[5];
     public static string SecondsToString(int seconds, SecondsToStringFormat format = SecondsToStringFormat.MinutesColonSeconds)
     {
         int secondsClamped = Mathf.Clamp(seconds, 0, 60 * 99 + 59);

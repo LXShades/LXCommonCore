@@ -1,5 +1,6 @@
 using LX.Common.Core;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine;
 
 namespace LX.Common.Core.Editor
 {
-    [InitializeOnLoad]
+    [InitializeOnLoad, NoAutoStaticsCleanup]
     public static class EditorSelectionHistory
     {
         private const int kMaxSelectionHistoryLength = 30;

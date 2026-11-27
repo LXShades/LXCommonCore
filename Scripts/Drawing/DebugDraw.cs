@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 #if HAS_URP
 using UnityEngine.Rendering;
@@ -10,6 +11,7 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// Extended simple 3D debug draw functions supporting various shapes, without Gizmos or editor required
 /// </summary>
+[NoAutoStaticsCleanup]
 public static class DebugDraw
 {
     /// <summary>
@@ -17,6 +19,7 @@ public static class DebugDraw
     /// 
     /// DrawStyles implicitly 
     /// </summary>
+    [NoAutoStaticsCleanup]
     public struct Style
     {
         /// <summary>

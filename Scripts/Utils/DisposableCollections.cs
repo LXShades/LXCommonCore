@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Runtime.InteropServices;
+using Unity.Scripting.LifecycleManagement;
 
 namespace LX.Common.Core
 {
@@ -54,11 +55,18 @@ namespace LX.Common.Core
     {
     }
 
+    [NoAutoStaticsCleanup]
     public class DisposableArray<T> : DisposableArray, IDisposable
     {
         protected static Dictionary<int, List<DisposableArray<T>>> arraysByTypeAndSize = new();
 
         private static List<GCHandle> arraysPendingDispose = new();
+
+        private static StaticIniter staticIniter = new(() =>
+        {
+            arraysByTypeAndSize = new();
+            arraysPendingDispose = new();
+        });
 
         public readonly T[] value;
 

@@ -6,6 +6,8 @@ using System.Reflection;
 using System.Text;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using Unity.Scripting.LifecycleManagement;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -13,6 +15,7 @@ using UnityEditor;
 
 namespace LX.Common.Core
 {
+    [NoAutoStaticsCleanup]
     public static class LXLog
     {
         public static bool ShouldLogMessagesPopup { get; private set; }

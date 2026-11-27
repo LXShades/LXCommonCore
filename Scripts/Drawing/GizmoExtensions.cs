@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
+[NoAutoStaticsCleanup]
 public static class GizmoExtensions
 {
-    private static List<Vector3> segments = new List<Vector3>();
+    private readonly static List<Vector3> segments = new List<Vector3>();
 
     public static void DrawCircle(Vector3 centre, float radius, int numSegments = 16)
     {

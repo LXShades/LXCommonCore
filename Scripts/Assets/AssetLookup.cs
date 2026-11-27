@@ -1,6 +1,10 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using Unity.Scripting.LifecycleManagement;
+using LX.Common.Core;
+
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -8,6 +12,7 @@ using UnityEditor;
 /// <summary>
 /// ID 0 is reserved for "null"
 /// </summary>
+[NoAutoStaticsCleanup]
 public class AssetLookup : MonoBehaviour
 {
     public static AssetLookup singleton { get; private set; }
@@ -23,6 +28,11 @@ public class AssetLookup : MonoBehaviour
 
     private readonly Dictionary<ushort, Object> assetFromGuid = new Dictionary<ushort, Object>();
     private readonly Dictionary<Object, ushort> guidFromAsset = new Dictionary<Object, ushort>();
+
+    private static StaticIniter staticIniter = new(() =>
+    {
+        singleton = null;
+    });
 
     private void Awake()
     {
