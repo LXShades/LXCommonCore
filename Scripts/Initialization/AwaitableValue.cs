@@ -85,7 +85,7 @@ namespace LX.Common.Core
             public bool IsWatchingAllFutureChanges;
         }
 
-        public TValue Value;
+        public TValue Value { get; internal set; }
         public bool IsSet { get; internal set; }
 
         internal const int kListSizeBeforeRegularTrimming = 10;
