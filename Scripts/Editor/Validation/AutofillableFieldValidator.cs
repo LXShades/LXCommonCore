@@ -118,6 +118,8 @@ public class AutofillableFieldValidator : AssetModificationProcessor
 
         foreach (Component targetComponent in tempComponents)
         {
+            if (targetComponent == null)
+                continue; // this has happened. don't ask why.
             RequiredFieldInfo requiredFieldInfo = GetOrMakeRequiredFieldInfo(targetComponent.GetType());
 
             if (requiredFieldInfo.requiredFields != null)
