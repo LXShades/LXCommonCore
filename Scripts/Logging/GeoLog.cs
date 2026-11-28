@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
-namespace LX.Common.Debugging
+namespace LX.Common.Core
 {
     [NoAutoStaticsCleanup]
     public class GeoLog
