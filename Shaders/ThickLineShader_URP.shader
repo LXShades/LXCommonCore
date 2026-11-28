@@ -7,6 +7,7 @@ Shader "LXCommon/Core/URP/ThickLineShader"
     SubShader
     {
         Tags { "RenderType" = "Transparent" "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" }
+        Blend SrcAlpha OneMinusSrcAlpha
         LOD 100
         Cull Off
 
