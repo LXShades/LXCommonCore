@@ -31,6 +31,13 @@ namespace LX.Common.Core
         public struct Frame
         {
             /// <summary>
+            /// Time.frameCount at this frame. This defines the beginning of the frame.
+            /// It can differ subtly from Time.time, because during a FixedUpdate Time.time is fixedTime.
+            /// The current preference is to ensure by-frame GeoLog captures, even if it means merging the variable fixedTime and Time.times
+            /// </summary>
+            public int FrameCount;
+
+            /// <summary>
             /// Time.time of this frame
             /// </summary>
             public double Time;
@@ -114,11 +121,13 @@ namespace LX.Common.Core
         {
             if (IsPaused)
                 return;
-            if (frames.Count == 0 || frames[latestFrameIndex].Time != Time.time)
+            
+
+            if (frames.Count == 0 || frames[latestFrameIndex].FrameCount != Time.frameCount)
             {
                 if (frames.Count < maxNumFramesToRetain)
                 {
-                    frames.Add(new Frame() { Time = Time.time, DataEntries = new() });
+                    frames.Add(new Frame() { FrameCount = Time.frameCount, Time = Time.time, DataEntries = new() });
                     latestFrameIndex = frames.Count - 1;
                 }
                 else
@@ -128,6 +137,7 @@ namespace LX.Common.Core
                     // Recondition the frame as new, reusing the existing entry list
                     Frame frame = frames[latestFrameIndex];
                     frame.Time = Time.time;
+                    frame.FrameCount = Time.frameCount;
                     frames[latestFrameIndex] = frame;
 
                     frames[latestFrameIndex].DataEntries.Clear();
@@ -143,7 +153,7 @@ namespace LX.Common.Core
 
         internal void CloseCategory(GeoLogCategory category)
         {
-            if (LXLog.ValidOrError(category == activeCategory, "Unexpected CloseCategory order. PrettyLogCategory might not have been correctly disposed."))
+            if (LXLog.ValidOrError(category == activeCategory, "Unexpected CloseCategory order. GeoLogCategory might not have been correctly disposed."))
                 activeCategory = category.parentCategory;
         }
     }
